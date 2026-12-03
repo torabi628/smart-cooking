@@ -1,0 +1,50 @@
+gem gemini-2.5-pro-preview-tts Leda: 12
+gem gemini-2.5-pro-preview-tts Zephyr: 12
+gem gemini-2.5-pro-preview-tts Aoede: 12
+gem gemini-2.5-pro-preview-tts Laomedeia: 12
+gem gemini-2.5-flash-preview-tts Leda: 12
+gem gemini-2.5-flash-preview-tts Zephyr: 12
+gem gemini-2.5-flash-preview-tts Kore: 12
+gem gemini-2.5-flash-preview-tts Despina s3_d: 200 {
+  "candidates": [
+    {
+      "finishReason": "OTHER",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 66,
+    "totalTokenCount": 66,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 66
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-2.5-flash-preview-tts",
+  "responseId": "Lt0Ra4L4AfuokdUPyKLCyQk",
+  "est
+gem gemini-2.5-flash-preview-tts Despina: 11
+oa gpt-4o-mini-tts coral s1_a: 404 {
+  "error": {
+    "message": "model gpt-4o-mini-tts has been deprecated. Please contact support at support@avalai.ir and include the request ID 01a23dc8-1ff6-7582-ae4f-4b23a7c73b13 in your email if you believe this is an error.",
+    "type": "not_found",
+    "param": null,
+    "code": "model_deprec
+oa gpt-4o-mini-tts coral: 0
+oa gpt-4o-mini-tts nova s1_a: 404 {
+  "error": {
+    "message": "model gpt-4o-mini-tts has been deprecated. Please contact support at support@avalai.ir and include the request ID 01a23dc8-2201-7102-a8d0-f657856d0d21 in your email if you believe this is an error.",
+    "type": "not_found",
+    "param": null,
+    "code": "model_deprec
+oa gpt-4o-mini-tts nova: 0
+oa gpt-4o-mini-tts shimmer s1_a: 404 {
+  "error": {
+    "message": "model gpt-4o-mini-tts has been deprecated. Please contact support at support@avalai.ir and include the request ID 01a23dc8-240a-7310-9518-08b74c099a6b in your email if you believe this is an error.",
+    "type": "not_found",
+    "param": null,
+    "code": "model_deprec
+oa gpt-4o-mini-tts shimmer: 0

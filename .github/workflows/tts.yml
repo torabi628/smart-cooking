@@ -1,0 +1,33 @@
+name: TTS teaser
+on:
+  push:
+    branches: [tts-teaser]
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Synthesize
+        run: |
+          pip install -q piper-tts
+          mkdir -p voices out
+          for v in fa_IR-reza_ibrahim-medium fa_IR-amir-medium fa_IR-gyro-medium fa_IR-ganji-medium fa_IR-ganji_adabi-medium; do
+            python -m piper.download_voices --data-dir voices $v || echo "$v download failed" >> out/log.txt
+          done
+          ls voices
+          python tts/gen.py fa_IR-reza_ibrahim-medium fa_IR-amir-medium fa_IR-gyro-medium fa_IR-ganji-medium fa_IR-ganji_adabi-medium || true
+      - name: ASR check
+        continue-on-error: true
+        run: |
+          pip install -q faster-whisper
+          python tts/asr.py
+      - name: Publish
+        if: always()
+        run: |
+          cd out && git init -q -b sc-tts-out && git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "tts ${GITHUB_SHA}" && git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" sc-tts-out

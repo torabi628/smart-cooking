@@ -13,14 +13,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - name: Synthesize
+        env:
+          AK: ${{ secrets.SC_AVAL_KEY || secrets.SL_AVAL_KEY }}
         run: |
-          pip install -q piper-tts
-          mkdir -p voices out
-          for v in fa_IR-reza_ibrahim-medium fa_IR-amir-medium fa_IR-gyro-medium fa_IR-ganji-medium fa_IR-ganji_adabi-medium; do
-            python -m piper.download_voices --data-dir voices $v || echo "$v download failed" >> out/log.txt
-          done
-          ls voices
-          python tts/gen.py fa_IR-reza_ibrahim-medium fa_IR-amir-medium fa_IR-gyro-medium fa_IR-ganji-medium fa_IR-ganji_adabi-medium || true
+          pip install -q requests
+          mkdir -p out
+          python tts/cloud.py || true
+          cat out/log.txt
       - name: ASR check
         continue-on-error: true
         run: |
